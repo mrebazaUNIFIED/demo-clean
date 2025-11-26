@@ -10,6 +10,7 @@ from contextlib import redirect_stderr
 import os
 from transformers.utils import logging
 from pathlib import Path
+from infrastructure.repositories.models import printed,hand
 
 logging.set_verbosity_error()
 
@@ -17,13 +18,6 @@ CONFIDENCE = 0.25
 DOCTR_PREDICTOR = ocr_predictor(det_arch='db_resnet50', reco_arch='crnn_vgg16_bn', pretrained=True)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 MODEL_CACHE_DIR = Path.home() / ".fci_models_cache"
-
-# Cargar TrOCR models (una vez)
-with open(os.devnull, 'w') as f, redirect_stderr(f):
-    processor_printed = TrOCRProcessor.from_pretrained("microsoft/trocr-large-printed")
-    model_printed = VisionEncoderDecoderModel.from_pretrained("microsoft/trocr-large-printed").to(device).eval()
-    processor_hand = TrOCRProcessor.from_pretrained("microsoft/trocr-large-handwritten")
-    model_hand = VisionEncoderDecoderModel.from_pretrained("microsoft/trocr-large-handwritten").to(device).eval()
 
 def detect_unique_classes(images: list, model_path: str) -> list:
     model = YOLO(model_path)
@@ -137,19 +131,11 @@ def clean_numbers(text: str) -> str:
     return ''.join([c for c in text if c.isdigit()])
 
 def ocr_trocr(cv2_image: np.ndarray, type_: str) -> str:
-    pil_image = Image.fromarray(cv2.cvtColor(cv2_image, cv2.COLOR_BGR2RGB))
     try:
         if type_ == "printed":
-            processor = processor_printed
-            model = model_printed
+            return printed(cv2_image,type_)
         else:
-            processor = processor_hand
-            model = model_hand
-        pixel_values = processor(images=pil_image, return_tensors="pt").pixel_values.to(device)
-        with torch.no_grad():
-            generated_ids = model.generate(pixel_values, max_new_tokens=64)
-        text = processor.batch_decode(generated_ids, skip_special_tokens=True)[0]
-        return ' '.join(text.split()) if text else ""
+            return hand(cv2_image,type_)
     except Exception as e:
         print(f"Error TrOCR ({type_}): {e}")
         return ""

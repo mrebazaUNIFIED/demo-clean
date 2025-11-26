@@ -52,3 +52,9 @@ python-multipart==0.0.6
 pydantic
 scalar_fastapi
 fci_common==0.1.0
+
+
+# ===========================================
+# DB CONNECTION
+# ===========================================
+psycopg2
