@@ -1,0 +1,54 @@
+# ===========================================
+# MODELOS DE DETECCIÓN (YOLO, TORCH, ETC)
+# ===========================================
+ultralytics>=8.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# ===========================================
+# PROCESAMIENTO DE IMÁGENES
+# ===========================================
+opencv-python>=4.8.0
+Pillow>=10.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# ===========================================
+# MANEJO DE PDF E IMÁGENES
+# ===========================================
+PyMuPDF>=1.23.0          # fitz - para extraer páginas de PDF
+pdf2image>=1.16.3         # Para convertir PDF a imágenes
+ocrmypdf==14.4.0          # Orientación y limpieza de PDFs (versión estable para Windows)
+pikepdf==8.11.2           # Compatible con ocrmypdf 14.4.0
+
+#  Ghostscript (dependencia externa)
+# En Linux/macOS: sudo apt install ghostscript
+# En Windows: https://ghostscript.com/releases/gsdnld.html
+
+# ===========================================
+# OCRs Y MODELOS DE LENGUAJE
+# ===========================================
+easyocr>=1.7.1            # OCR general basado en deep learning
+transformers>=4.44.0      # Modelos de lenguaje y OCR (TrOCR)
+sentencepiece>=0.2.0      # Tokenizador para modelos de lenguaje
+accelerate>=0.30.0        # Optimización para modelos grandes
+python-doctr>=0.7.0       # OCR basado en documentos (docTR)
+
+# ===========================================
+# UTILIDADES Y DATA SCIENCE
+# ===========================================
+numpy>=1.24.0
+pandas>=2.0.0
+pyyaml>=6.0
+tqdm>=4.65.0
+ipython>=8.12.0
+
+# ===========================================
+# API Y BACKEND
+# ===========================================
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+pydantic
+scalar_fastapi
+fci_common==0.1.0
